@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A classified knowledge repository documenting ghost government projects, redacted operations, and shadow intelligence archives." />
+  <title>GHOST ARCHIVE — Classified Knowledge Repository</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">GHOST<span class="accent">ARCHIVE</span></span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">HOME</a></li>
+        <li><a href="#archives" class="nav-link" data-section="archives">ARCHIVES</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">PROJECTS</a></li>
+        <li><a href="#clearance" class="nav-link" data-section="clearance">CLEARANCE</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+      </ul>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span id="statusText">SECURE CHANNEL</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="home" class="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="classification-badge">
+        <span class="badge-label">CLASSIFICATION LEVEL:</span>
+        <span class="badge-level" id="classLevel">INITIALIZING…</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line" data-text="GHOST">GHOST</span>
+        <span class="title-line accent" data-text="ARCHIVE">ARCHIVE</span>
+      </h1>
+      <p class="hero-subtitle typewriter" id="typewriter"></p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">ACCESS ID</span>
+          <span class="meta-value" id="accessId">GVT-████████</span>
+        </div>
+        <div class="meta-sep">|</div>
+        <div class="meta-item">
+          <span class="meta-label">TIMESTAMP</span>
+          <span class="meta-value" id="heroTime">--:--:--</span>
+        </div>
+        <div class="meta-sep">|</div>
+        <div class="meta-item">
+          <span class="meta-label">NODE</span>
+          <span class="meta-value">SHADOW-7</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#archives" class="btn btn-primary" id="enterBtn">
+          <span class="btn-text">ENTER ARCHIVE</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#projects" class="btn btn-ghost">VIEW PROJECTS</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─── -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-inner" id="ticker">
+      <span>⬛ OPERATION NIGHTFALL — STATUS: ACTIVE &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ PROJECT LAZARUS — DOCUMENTS: 1,841 &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ DIRECTIVE 7-PHANTOM — CLEARANCE REQUIRED &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ SHADOW PROTOCOL — LAST UPDATED: ████████ &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ ALL PERSONNEL: MAINTAIN RADIO SILENCE &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ OPERATION NIGHTFALL — STATUS: ACTIVE &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ PROJECT LAZARUS — DOCUMENTS: 1,841 &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+      <span>⬛ DIRECTIVE 7-PHANTOM — CLEARANCE REQUIRED &nbsp;&nbsp;///&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ─── ARCHIVES SECTION ─── -->
+  <section id="archives" class="section archives-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// SECTION 01</span>
+        <h2 class="section-title">KNOWLEDGE <span class="accent">ARCHIVES</span></h2>
+        <p class="section-desc">Classified dossiers, redacted operations, and declassified intelligence from ghost government programs spanning seven decades.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">ALL FILES</button>
+        <button class="filter-btn" data-filter="op">OPERATIONS</button>
+        <button class="filter-btn" data-filter="intel">INTELLIGENCE</button>
+        <button class="filter-btn" data-filter="tech">TECHNOLOGY</button>
+        <button class="filter-btn" data-filter="bio">BIOLOGICAL</button>
+      </div>
+
+      <div class="cards-grid" id="archiveGrid">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="btn btn-ghost" id="loadMore">LOAD MORE FILES</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAR ─── -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-target="1841">
+          <span class="stat-number" id="stat0">0</span>
+          <span class="stat-label">DOCUMENTS</span>
+        </div>
+        <div class="stat-item" data-target="47">
+          <span class="stat-number" id="stat1">0</span>
+          <span class="stat-label">ACTIVE OPS</span>
+        </div>
+        <div class="stat-item" data-target="312">
+          <span class="stat-number" id="stat2">0</span>
+          <span class="stat-label">AGENTS</span>
+        </div>
+        <div class="stat-item" data-target="99">
+          <span class="stat-number" id="stat3">0</span>
+          <span class="stat-label">REDACTED %</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS SECTION ─── -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// SECTION 02</span>
+        <h2 class="section-title">GHOST <span class="accent">PROJECTS</span></h2>
+        <p class="section-desc">Ongoing and terminated programs operating outside standard governmental oversight frameworks.</p>
+      </div>
+      <div class="projects-timeline" id="timeline">
+        <!-- Timeline items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLEARANCE SECTION ─── -->
+  <section id="clearance" class="section clearance-section">
+    <div class="container clearance-inner">
+      <div class="clearance-info">
+        <span class="section-tag">// SECTION 03</span>
+        <h2 class="section-title">REQUEST <span class="accent">CLEARANCE</span></h2>
+        <p class="section-desc">Submit your credentials for elevated access to restricted archives. All requests are logged and monitored.</p>
+        <ul class="clearance-levels">
+          <li class="cl-item" data-level="1"><span class="cl-dot green"></span>LEVEL 1 — UNCLASSIFIED</li>
+          <li class="cl-item" data-level="2"><span class="cl-dot yellow"></span>LEVEL 2 — CONFIDENTIAL</li>
+          <li class="cl-item" data-level="3"><span class="cl-dot orange"></span>LEVEL 3 — SECRET</li>
+          <li class="cl-item" data-level="4"><span class="cl-dot red"></span>LEVEL 4 — TOP SECRET</li>
+          <li class="cl-item" data-level="5"><span class="cl-dot purple"></span>LEVEL 5 — ██████████</li>
+        </ul>
+      </div>
+      <div class="clearance-form-wrap">
+        <div class="glass-card form-card">
+          <div class="form-header">
+            <span class="form-tag">SECURE FORM // GVT-REQ-7</span>
+            <div class="form-status-dot"></div>
+          </div>
+          <form id="clearanceForm" novalidate>
+            <div class="form-group">
+              <label for="agentId">AGENT IDENTIFIER</label>
+              <input type="text" id="agentId" placeholder="e.g. AGT-████-7734" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="agentEmail">SECURE EMAIL</label>
+              <input type="email" id="agentEmail" placeholder="agent@shadow.gov" />
+            </div>
+            <div class="form-group">
+              <label for="clearanceLvl">REQUESTED LEVEL</label>
+              <select id="clearanceLvl">
+                <option value="">— SELECT LEVEL —</option>
+                <option value="1">LEVEL 1 — UNCLASSIFIED</option>
+                <option value="2">LEVEL 2 — CONFIDENTIAL</option>
+                <option value="3">LEVEL 3 — SECRET</option>
+                <option value="4">LEVEL 4 — TOP SECRET</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="justification">JUSTIFICATION</label>
+              <textarea id="justification" rows="3" placeholder="State your operational need…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width" id="submitClearance">
+              <span class="btn-text">SUBMIT REQUEST</span>
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess" hidden>
+            <div class="success-icon">✔</div>
+            <p>REQUEST RECEIVED</p>
+            <small>Your submission is under review. Expect contact via secure channel within 72 hours.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT SECTION ─── -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-inner">
+      <div class="section-header">
+        <span class="section-tag">// SECTION 04</span>
+        <h2 class="section-title">SECURE <span class="accent">CONTACT</span></h2>
+        <p class="section-desc">All communication is end-to-end encrypted and routed through the Shadow-7 relay node.</p>
+      </div>
+      <div class="contact-channels">
+        <div class="glass-card channel-card">
+          <div class="channel-icon">📡</div>
+          <h3>SIGNAL RELAY</h3>
+          <p>Encrypted P2P messaging via Shadow-7 node. Messages auto-destruct in 24h.</p>
+          <a href="#" class="channel-link">INITIATE CHANNEL →</a>
+        </div>
+        <div class="glass-card channel-card">
+          <div class="channel-icon">🔐</div>
+          <h3>SECURE DROP</h3>
+          <p>Anonymous file submission through the classified document portal.</p>
+          <a href="#" class="channel-link">OPEN DROP PORTAL →</a>
+        </div>
+        <div class="glass-card channel-card">
+          <div class="channel-icon">🛰</div>
+          <h3>SATELLITE UPLINK</h3>
+          <p>High-priority communications reserved for Level 4+ personnel only.</p>
+          <a href="#" class="channel-link">REQUEST UPLINK →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">GHOST<span class="accent">ARCHIVE</span></span>
+        <span class="logo-bracket">]</span>
+        <p class="footer-tagline">Documenting What They Don't Want You to Know.</p>
+      </div>
+      <div class="footer-meta">
+        <p>© <span id="footerYear"></span> GHOST ARCHIVE — ALL RIGHTS REDACTED</p>
+        <p class="footer-classify">⬛ THIS SITE IS CLASSIFIED — ████████</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── MODAL ─── -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">FILE ID: UNKNOWN</span>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <span class="redacted-note">⬛ PORTIONS OF THIS DOCUMENT HAVE BEEN REDACTED PER EXECUTIVE ORDER ████████</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
